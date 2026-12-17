@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fermata — Menü</title>
+<meta name="description" content="Fermata menüsü. Nurol Life, Sarıyer, İstanbul. Her gün 08.00 — 00.00. Tel: +90 540 170 46 46">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F0E6">
+<meta property="og:title" content="Fermata — Menü">
+<meta property="og:description" content="Nurol Life, Sarıyer · 08.00 — 00.00">
+<link rel="icon" href="../assets/fermata-icon-graphite.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  /* FERMATA brand inks: cream ground, graphite ink, one gold accent; Cormorant for names, Jost for everything functional. v2 24 Nov: bigger, higher contrast, card layout */
+  :root{
+    --cream:#F5F0E6; --card:#FBF8F1; --graphite:#3B3A36; --ink2:#5B574E; --gold:#C7A267; --bronze:#A8834B; --grey:#8C8272; --rule:#E3D9C4;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:Jost,system-ui,-apple-system,"Segoe UI",sans-serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+  body{background:var(--cream);color:var(--graphite);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+
+  header{position:relative;max-width:680px;margin:0 auto;padding:64px 20px 30px;text-align:center}
+  .logo{display:block;width:210px;height:auto;margin:0 auto}
+  .tag{margin-top:10px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;color:var(--bronze)}
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+  .hours,.tel,.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;font-size:13.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none;color:var(--graphite);background:var(--card);border:1px solid var(--rule)}
+  .tel span{border:0;padding:0}
+  .wa{background:var(--graphite);color:var(--cream);border-color:var(--graphite)}
+  .wa svg{width:16px;height:16px;flex:none}
+  .wa svg path{stroke:var(--gold)}
+  .lang{position:absolute;top:12px;right:10px;display:flex;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:3px}
+  .lang button{background:none;border:0;min-width:48px;min-height:38px;border-radius:19px;font:500 13.5px var(--sans);letter-spacing:.16em;color:var(--grey);cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--graphite);color:var(--cream)}
+  .lang button:focus-visible,.chips a:focus-visible,.pic:focus-visible,.close:focus-visible,.tel:focus-visible,.wa:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  nav{position:sticky;top:0;z-index:5;background:rgba(245,240,230,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+  .chips{position:relative;display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;max-width:680px;margin:0 auto}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--rule);background:var(--card);text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  @media (min-width:760px){.chips{flex-wrap:wrap;justify-content:center}}
+  .chips a.on{background:var(--graphite);border-color:var(--graphite);color:var(--cream)}
+
+  section{padding-top:44px}
+  .cat{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.1;color:var(--graphite)}
+  .cat::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.7}
+  .items{display:flex;flex-direction:column;gap:12px;padding-top:18px}
+  .item{display:flex;align-items:center;gap:14px;padding:12px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+  .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .name{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.1;color:var(--graphite)}
+  .sub{font-size:15px;line-height:1.45;color:var(--ink2)}
+  .price{flex:none;font-size:18.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--graphite);white-space:nowrap}
+  .price .pl{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-right:5px}
+  .price .gap{display:inline-block;width:14px}
+  .multi{display:block;margin-top:2px}
+  .pic{flex:none;width:112px;height:112px;padding:0;border:0;background:var(--cream);cursor:zoom-in;border-radius:12px;overflow:hidden}
+  .pic img{width:100%;height:100%;object-fit:contain;display:block}
+  @media (max-width:380px){.pic{width:92px;height:92px}.name{font-size:22px}.cat{font-size:31px}}
+  .item.feature{flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+  .feature .pic{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
+  .feature .name{font-size:30px}
+  .feature .price{font-size:21px}
+  .dish-tag{align-self:flex-start;padding:3px 10px;border-radius:12px;background:var(--gold);color:var(--graphite);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+  .items.compact{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:520px){.items.compact{grid-template-columns:1fr 1fr}}
+  .compact .item{padding:12px 16px}
+  .compact .name{font-family:var(--sans);font-weight:500;font-size:16.5px;letter-spacing:.02em}
+  .compact .sub{font-size:13px;color:var(--grey)}
+
+  footer{margin-top:64px;padding:40px 24px calc(56px + env(safe-area-inset-bottom,0px));text-align:center;background:var(--graphite);color:var(--cream)}
+  footer .note{font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);line-height:2}
+  footer .addr{margin-top:12px;font-size:16px}
+  footer a{color:var(--gold);text-decoration:none;display:inline-block;min-height:32px}
+  footer .hold{display:flex;align-items:center;max-width:200px;margin:26px auto 0}
+  footer .hold i{flex:1;border-top:1px solid var(--gold)}
+  footer .hold b{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+  dialog{border:0;padding:0;margin:auto;width:min(560px,calc(100% - 24px));max-height:calc(100% - 32px);background:var(--cream);color:var(--graphite);overflow:auto;border-radius:18px}
+  dialog::backdrop{background:rgba(59,58,54,.75)}
+  dialog img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;padding:22px 22px 0}
+  .sheet{padding:10px 26px 28px;text-align:center;display:flex;flex-direction:column;gap:5px}
+  .sheet .name{font-size:30px}
+  .close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:var(--card);color:var(--graphite);font:400 26px var(--sans);cursor:pointer}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang" role="group" aria-label="Dil / Language">
+    <button type="button" data-l="tr" aria-pressed="true">TR</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <img class="logo" src="../assets/fermata-logo-graphite.svg" alt="Fermata" width="232" height="68">
+  <p class="tag" lang="en">Hold the note</p>
+  <div class="meta">
+    <span class="hours" lang="en">Nurol Life · 08.00 — 00.00</span>
+    <a class="tel" href="tel:+905401704646"><span>+90 540 170 46 46</span></a>
+    <a class="wa" href="https://whatsapp.com/channel/0029Vb9LJdaJP215tXv7B53G" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z" fill="none" stroke="#C7A267" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="wa"></span></a>
+  </div>
+</header>
+<nav aria-label="Menü"><div class="chips" id="chips"></div></nav>
+<main class="wrap" id="menu"></main>
+<footer>
+  <p class="note" data-t="note"></p>
+  <p class="addr" data-t="address"></p>
+  <p class="addr"><a href="tel:+905401704646">+90 540 170 46 46</a></p>
+  <p class="addr"><a href="https://www.instagram.com/fermata.kafe/" rel="noopener">@fermata.kafe</a></p>
+  <p class="addr"><a href="https://whatsapp.com/channel/0029Vb9LJdaJP215tXv7B53G" rel="noopener" data-t="wa_short"></a></p>
+  <div class="hold" aria-hidden="true"><i></i><b></b></div>
+</footer>
+
+<dialog id="photo" aria-labelledby="ph-name">
+  <button class="close" type="button" aria-label="Kapat / Close">×</button>
+  <img id="ph-img" alt="">
+  <div class="sheet"><span class="name" id="ph-name"></span><span class="sub" id="ph-sub"></span><span class="price" id="ph-price"></span></div>
+</dialog>
+
+<script>
+/* ───── MENU DATA ─────
+   Edit only this block when items, prices or photos change.
+   The TR/EN switch shows the whole menu in one language: each dish has name.tr / name.en and line.tr / line.en
+   (the small line under the name; leave "" for none).
+   price: number in TL, e.g. 320. Leave 0 and the menu shows "—".
+   Pizza: price is [normal, large], e.g. [380, 520]. Another two-price dish carries its own sizes (see Pişi).
+   note: a short line under a drink's name (its size), the same in both languages.
+   feature: true shows the dish full width with a large photo (the breakfast plate, Pizza Irani).
+   tag: a small gold label above a feature dish's name, e.g. { tr: "Yeni", en: "New" }.
+   img: the dish's file name in img/ (a transparent .webp, plus a small copy in img/thumb/). Leave "" for no photo. */
+const MENU = {
+  text: {
+    note:    { tr: "Fiyatlar TL · KDV dahil · Alerjen bilgisi için ekibimize danışın",
+               en: "Prices in TL · VAT included · Ask our team about allergens" },
+    wa:      { tr: "Günün yemeği · WhatsApp",
+               en: "Dish of the day · WhatsApp" },
+    wa_short:{ tr: "WhatsApp kanalı", en: "WhatsApp channel" },
+    address: { tr: "Nurol Life, Huzur Mah. Metin Oktay Cad. No:3, Sarıyer / İstanbul",
+               en: "Nurol Life, Huzur Mah. Metin Oktay Cad. No:3, Sarıyer / Istanbul" }
+  },
+  sections: [
+    { id: "kahvalti", name: { tr: "Kahvaltı", en: "Breakfast" }, items: [
+      { name: { tr: "Kahvaltı tabağı", en: "Turkish breakfast" }, line: { tr: "Beyaz peynir, kaymak, tahin & pekmez, bal, reçel, zeytin, domates, yeşillik, haşlanmış yumurta, 2 adet sosis, tereyağı, hellim, kaşar peyniri, salam, bacon, pişi", en: "Clotted cream, honey, olives, tahini & molasses, butter, jam, white cheese, bacon, salami, tomatoes, boiled egg, greens, 2 sausages, kashar cheese, grilled halloumi, pişi" }, price: 715, feature: true, img: "kahvalti-tabagi.webp" },
+      { name: { tr: "Sahanda yumurta", en: "Fried eggs" }, line: { tr: "", en: "" }, price: 290, img: "sahanda-yumurta.webp" },
+      { name: { tr: "Domatesli omlet", en: "Tomato omelette" }, line: { tr: "Domates sos, yumurta, beyaz peynir (feta), kıyılmış fesleğen", en: "Tomato sauce, eggs, white cheese (feta), chopped basil" }, price: 300, img: "domatesli-omlet.webp" },
+      { name: { tr: "Ispanaklı omlet", en: "Spinach omelette" }, line: { tr: "Kavrulmuş soğan, ıspanak, yumurta", en: "Sautéed onion, spinach, eggs" }, price: 320, img: "ispanakli-omlet.webp" },
+      { name: { tr: "Bacon'lı omlet", en: "Bacon omelette" }, line: { tr: "Bacon, yumurta, maydanoz, kıyılmış ceviz", en: "Bacon, eggs, parsley, chopped walnuts" }, price: 380, img: "baconli-omlet.webp" },
+      { name: { tr: "Pişi", en: "Pişi" }, line: { tr: "", en: "Turkish fried dough" }, price: [160, 320], sizes: { tr: ["2'li", "4'lü"], en: ["2 pcs", "4 pcs"] }, img: "pisi.webp" },
+    ]},
+    { id: "tost", name: { tr: "Tost", en: "Toasties" }, items: [
+      { name: { tr: "Kaşarlı", en: "Kashar cheese" }, line: { tr: "Acuka, zeytin ezmesi, kaşar peyniri, kapari", en: "Acuka (pepper paste), olive paste, kashar cheese, capers" }, price: 280, img: "kasarli-tost.webp" },
+      { name: { tr: "Sucuklu", en: "Sucuk" }, line: { tr: "Sucuk, kaşar peyniri, labne peyniri", en: "Sucuk, kashar cheese, labneh" }, price: 340, img: "sucuklu-tost.webp" },
+      { name: { tr: "Peynirli", en: "White cheese" }, line: { tr: "Acuka, beyaz peynir, kapari, zeytin ezmesi", en: "Acuka (pepper paste), white cheese, capers, olive paste" }, price: 300, img: "peynirli-tost.webp" },
+      { name: { tr: "Bacon'lı", en: "Bacon" }, line: { tr: "Acuka, labne peyniri, bacon, kapari", en: "Acuka (pepper paste), labneh, bacon, capers" }, price: 370, img: "baconli-tost.webp" }
+    ]},
+    { id: "salata", name: { tr: "Salata", en: "Salads" }, items: [
+      { name: { tr: "Sezar", en: "Caesar" }, line: { tr: "Marul, kruton, parmesan peyniri, sezar sos; ızgara ya da çıtır tavuk göğsü", en: "Lettuce, croutons, parmesan, Caesar dressing; grilled or crispy chicken breast" }, price: 590, img: "sezar.webp" },
+      { name: { tr: "Lahana", en: "Cabbage" }, line: { tr: "Beyaz lahana, havuç, mayonez", en: "White cabbage, carrot, mayonnaise" }, price: 250, img: "lahana-salatasi.webp" },
+      { name: { tr: "Cacık", en: "Cacık" }, line: { tr: "Süzme yoğurt, salatalık, çörek otu, kuru nane, zeytinyağı, limon kabuğu", en: "Strained yoghurt, cucumber, nigella seeds, dried mint, olive oil, lemon zest" }, price: 220, img: "cacik.webp" }
+    ]},
+    { id: "bowl", name: { tr: "Bowl", en: "Bowls" }, items: [
+      { name: { tr: "Çıtır tavuk bowl", en: "Crispy chicken bowl" }, line: { tr: "300 gr Pilav, Meksika fasülye, avokado, Akdeniz yeşillik, tahinli yoğurt, taze sebze, domates, mısır", en: "300 g rice, Mexican beans, avocado, Mediterranean greens, tahini yoghurt, fresh vegetables, tomato, sweetcorn" }, price: 460, img: "citir-tavuk-bowl.webp" },
+      { name: { tr: "Sweet Chili bowl", en: "Sweet Chili bowl" }, line: { tr: "300 gr Pilav, Meksika fasülye, avokado, Akdeniz yeşillik, tahinli yoğurt, taze sebze, domates, mısır", en: "300 g rice, Mexican beans, avocado, Mediterranean greens, tahini yoghurt, fresh vegetables, tomato, sweetcorn" }, price: 480, img: "sweet-chili-bowl.webp" },
+      { name: { tr: "Dana köfteli bowl", en: "Beef köfte bowl" }, line: { tr: "300 gr Pilav, Meksika fasülye, avokado, Akdeniz yeşillik, tahinli yoğurt, taze sebze, domates, mısır", en: "300 g rice, Mexican beans, avocado, Mediterranean greens, tahini yoghurt, fresh vegetables, tomato, sweetcorn" }, price: 500, img: "dana-kofteli-bowl.webp" },
+      { name: { tr: "Tavuk Pirzola bowl", en: "Grilled chicken thigh bowl" }, line: { tr: "300 gr Pilav, Meksika fasülye, avokado, Akdeniz yeşillik, tahinli yoğurt, taze sebze, domates, mısır", en: "300 g rice, Mexican beans, avocado, Mediterranean greens, tahini yoghurt, fresh vegetables, tomato, sweetcorn" }, price: 470, img: "tavuk-pirzola-bowl.webp" },
+      { name: { tr: "Tavuk göğüs bowl", en: "Grilled chicken breast bowl" }, line: { tr: "300 gr Pilav, Meksika fasülye, avokado, Akdeniz yeşillik, tahinli yoğurt, taze sebze, domates, mısır", en: "300 g rice, Mexican beans, avocado, Mediterranean greens, tahini yoghurt, fresh vegetables, tomato, sweetcorn" }, price: 450, img: "tavuk-gogus-bowl.webp" }
+    ]},
+    { id: "burger", name: { tr: "Burger", en: "Burgers" }, items: [
+      { name: { tr: "Fermata", en: "Fermata" }, line: { tr: "Rosto dana, burger köftesi, cheddar peyniri, salatalık turşusu, soğan turşusu, cheddar sos, karamelize soğan, lahana salatası, sweet chili sos", en: "Roast beef, beef patty, cheddar, pickles, pickled onion, cheddar sauce, caramelised onion, coleslaw, sweet chili sauce" }, price: 780, img: "fermata-burger.webp" },
+      { name: { tr: "Klasik", en: "Classic" }, line: { tr: "Burger köftesi, cheddar peyniri, salatalık turşusu, soğan turşusu, karamelize soğan, cheddar sos", en: "Beef patty, cheddar, pickles, pickled onion, caramelised onion, cheddar sauce" }, price: 490, img: "klasik-burger.webp" },
+      { name: { tr: "Double", en: "Double" }, line: { tr: "Çift burger köftesi, cheddar peyniri, salatalık turşusu, soğan turşusu, karamelize soğan, cheddar sos, lahana salatası, sweet chili sos, tartar sos", en: "Two beef patties, cheddar, pickles, pickled onion, caramelised onion, cheddar sauce, coleslaw, sweet chili sauce, tartar sauce" }, price: 660, img: "double-burger.webp" },
+      { name: { tr: "Tavuk", en: "Chicken" }, line: { tr: "Çıtır tavuk but, cheddar peyniri, cheddar sos, lahana salatası, sweet chili sos, patates kızartması", en: "Crispy chicken thigh, cheddar, cheddar sauce, coleslaw, sweet chili sauce, fries" }, price: 430, img: "tavuk-burger.webp" }
+    ]},
+    { id: "pizza", name: { tr: "Pizza", en: "Pizza" }, sizes: { tr: ["Normal", "Büyük"], en: ["Regular", "Large"] }, items: [
+      { name: { tr: "Pizza Irani", en: "Pizza Irani" }, line: { tr: "Et jambon, hindi salam, dana salam, jalapeno, mantar, mozzarella peyniri", en: "Meat jambon, turkey salami, beef salami, jalapeño, mushrooms, mozzarella" }, price: 890, img: "pizza-irani.webp", feature: true, tag: { tr: "Yeni", en: "New" } },
+      { name: { tr: "Margarita", en: "Margherita" }, line: { tr: "Domates sos, mozzarella peyniri, fesleğen", en: "Tomato sauce, mozzarella, basil" }, price: [580, 730], img: "margarita.webp" },
+      { name: { tr: "Pepperoni", en: "Pepperoni" }, line: { tr: "Pepperoni, mozzarella peyniri, domates sos, acı biber", en: "Pepperoni, mozzarella, tomato sauce, hot peppers" }, price: [690, 830], img: "pepperoni.webp" },
+      { name: { tr: "Tavuklu", en: "Chicken" }, line: { tr: "Tavuk, mozzarella peyniri, domates sos", en: "Chicken, mozzarella, tomato sauce" }, price: [640, 760], img: "tavuklu-pizza.webp" },
+      { name: { tr: "Dana bacon'lı", en: "Beef bacon" }, line: { tr: "Dana bacon, mozzarella peyniri, domates sos, acı biber", en: "Beef bacon, mozzarella, tomato sauce, hot peppers" }, price: [790, 930], img: "baconli-pizza.webp" }
+    ]},
+    { id: "corba", name: { tr: "Çorba", en: "Soup" }, items: [
+      { name: { tr: "Günün çorbası", en: "Soup of the day" }, line: { tr: "Günün çorbasını ekibimize sorunuz", en: "Please ask our team about today's soup" }, price: 180, feature: true, img: "corba.webp" }
+    ]},
+    { id: "makarna", name: { tr: "Makarna & noodle", en: "Pasta & noodles" }, items: [
+      { name: { tr: "Alfredo", en: "Alfredo" }, line: { tr: "Penne, tavuk, mantar, krema sos, parmesan peyniri, kızarmış fesleğen", en: "Penne, chicken, mushrooms, cream sauce, parmesan, fried basil" }, price: 580, img: "alfredo.webp" },
+      { name: { tr: "Arrabbiata", en: "Arrabbiata" }, line: { tr: "Penne, domates sos, acı sos, parmesan peyniri, kızarmış çeri domates, taze fesleğen", en: "Penne, tomato sauce, chili sauce, parmesan, pan-fried cherry tomatoes, fresh basil" }, price: 480, img: "arrabbiata.webp" },
+      { name: { tr: "Tavuklu noodle", en: "Chicken noodles" }, line: { tr: "Noodle, tavuk, sebze, soya sos, taze soğan, kavrulmuş susam", en: "Noodles, chicken, vegetables, soy sauce, spring onion, toasted sesame" }, price: 490, img: "tavuklu-noodle.webp" },
+      { name: { tr: "Sebzeli noodle", en: "Vegetable noodles" }, line: { tr: "Noodle, sebze, soya sos, taze soğan, kavrulmuş susam", en: "Noodles, vegetables, soy sauce, spring onion, toasted sesame" }, price: 400, img: "sebzeli-noodle.webp" },
+      { name: { tr: "Etli noodle", en: "Beef noodles" }, line: { tr: "Noodle, dana eti, sebze, soya sos, taze soğan, kavrulmuş susam", en: "Noodles, beef, vegetables, soy sauce, spring onion, toasted sesame" }, price: 650, img: "etli-noodle.webp" }
+    ]},
+    { id: "ana-yemek", name: { tr: "Ana yemek", en: "Mains" }, items: [
+      { name: { tr: "Lazanya", en: "Lasagne" }, line: { tr: "Bolonez sos, beşamel sos, lazanya yaprağı, parmesan peyniri, maydanoz", en: "Bolognese sauce, béchamel, lasagne sheets, parmesan, parsley" }, price: 550, img: "lazanya.webp" },
+      { name: { tr: "Şinitzel", en: "Schnitzel" }, line: { tr: "Pane tavuk, patates kızartması, roka salatası, soğan turşusu, lahana salatası, sweet chili sos", en: "Breaded chicken, fries, rocket salad, pickled onion, coleslaw, sweet chili sauce" }, price: 590, img: "tavuk-sinitzel.webp" },
+      { name: { tr: "Levrek", en: "Sea bass" }, line: { tr: "Tek fileto · 170 g levrek fileto, dereotlu pilav, limon sos, soğan turşusu", en: "Single fillet · 170 g sea bass fillet, dill rice, lemon sauce, pickled onion" }, price: 690, img: "tandir.webp" },
+      { name: { tr: "Levrek", en: "Sea bass" }, line: { tr: "Çift fileto · 340 g levrek fileto (2 adet), dereotlu pilav, limon sos, soğan turşusu", en: "Double fillet · 340 g sea bass fillet (2 fillets), dill rice, lemon sauce, pickled onion" }, price: 970, img: "tandir-cift.webp" },
+      { name: { tr: "Kabab Tabeie (Tava Kebab)", en: "Kabab Tabeie (Tava Kebab)" }, line: { tr: "", en: "" }, price: 750, img: "kabab-tabeie.webp" }
+    ]},
+    { id: "kizartma", name: { tr: "Kızartma", en: "From the fryer" }, items: [
+      { name: { tr: "Çıtır tavuk", en: "Crispy chicken" }, line: { tr: "Çıtır tavuk, patates kızartması, lahana salatası, sweet chili sos, tartar sos", en: "Crispy chicken, fries, coleslaw, sweet chili sauce, tartar sauce" }, price: 490, img: "citir-tavuk.webp" },
+      { name: { tr: "Patates", en: "Fries" }, line: { tr: "Patates kızartması, lahana salatası, sweet chili sos", en: "Fries, coleslaw, sweet chili sauce" }, price: 280, img: "patates.webp" }
+    ]},
+    { id: "tatli", name: { tr: "Tatlı", en: "Desserts" }, items: [
+      { name: { tr: "Sufle", en: "Chocolate soufflé" }, line: { tr: "", en: "" }, price: 420, img: "sufle.webp" },
+      { name: { tr: "Cookie", en: "Cookie" }, line: { tr: "", en: "" }, price: 330, img: "cookie.webp" }
+    ]},
+    { id: "icecek", name: { tr: "İçecek", en: "Drinks" }, compact: true, items: [
+      { name: { tr: "Soda", en: "Soda" }, note: "", price: 55, img: "" },
+      { name: { tr: "Sprite", en: "Sprite" }, note: "33 cl", price: 110, img: "" },
+      { name: { tr: "Lipton", en: "Lipton" }, note: "33 cl", price: 110, img: "" },
+      { name: { tr: "Zero", en: "Zero" }, note: "33 cl", price: 110, img: "" },
+      { name: { tr: "Cola", en: "Cola" }, note: "33 cl", price: 110, img: "" },
+      { name: { tr: "Fanta", en: "Fanta" }, note: "33 cl", price: 110, img: "" },
+      { name: { tr: "Red Bull", en: "Red Bull" }, note: "", price: 160, img: "" },
+      { name: { tr: "Ayran", en: "Ayran" }, note: "", price: 110, img: "" },
+      { name: { tr: "Nar suyu", en: "Pomegranate juice" }, note: "", price: 380, img: "" },
+      { name: { tr: "Portakal suyu", en: "Orange juice" }, note: "", price: 400, img: "" }
+    ]}
+  ]
+};
+/* ───── END MENU DATA ───── */
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const num = n => n ? Number(n).toLocaleString("tr-TR") : "—";
+const q = new URLSearchParams(location.search);
+let lang = (q.get("lang") || navigator.language || "tr").slice(0, 2) === "en" ? "en" : "tr";
+const T = { title: { tr: "Fermata — Menü", en: "Fermata — Menu" }, nav: { tr: "Menü bölümleri", en: "Menu sections" }, close: { tr: "Kapat", en: "Close" } };
+const flat = [];
+
+function priceHtml(i, sec){
+  const p = i.price;
+  if (p == null) return "";
+  if (Array.isArray(p)) {
+    const z = (i.sizes || sec.sizes)[lang];
+    return `<span class="price"><span class="pl">${esc(z[0])}</span>${num(p[0])}<span class="gap"></span><span class="pl">${esc(z[1])}</span>${num(p[1])}</span>`;
+  }
+  return `<span class="price">${num(p)}</span>`;
+}
+
+function render(){
+  document.documentElement.lang = lang;
+  document.title = T.title[lang];
+  document.querySelector("nav").setAttribute("aria-label", T.nav[lang]);
+  document.querySelector("dialog .close").setAttribute("aria-label", T.close[lang]);
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = MENU.text[el.dataset.t][lang]);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  document.getElementById("chips").innerHTML = MENU.sections.map(s => `<a href="#${s.id}">${esc(s.name[lang])}</a>`).join("");
+  flat.length = 0;
+  document.getElementById("menu").innerHTML = MENU.sections.map(s => `
+    <section id="${s.id}">
+      <h2 class="cat"><span>${esc(s.name[lang])}</span></h2>
+      <div class="items${s.compact ? " compact" : ""}">${s.items.map(i => {
+        const k = flat.push({ i, s }) - 1;
+        const line = i.note || (i.line ? i.line[lang] : "");
+        const sub = line ? `<span class="sub">${esc(line)}</span>` : "";
+        const name = `<span class="name">${esc(i.name[lang])}</span>`;
+        const tag = i.tag ? `<span class="dish-tag">${esc(i.tag[lang])}</span>` : "";
+        const src = i.feature ? `../img/${esc(i.img)}` : `../img/thumb/${esc(i.img)}`;
+        const pic = i.img ? `<button class="pic" type="button" data-k="${k}" aria-label="${esc(i.name[lang])}"><img src="${src}" alt="" loading="lazy" width="148" height="148" onerror="this.parentNode.remove()"></button>` : "";
+        const pr = priceHtml(i, s), multi = Array.isArray(i.price);
+        const head = multi ? `${name}` : `<div class="row">${name}${pr}</div>`;
+        const tail = multi ? pr.replace('class="price"', 'class="price multi"') : "";
+        if (s.compact) return `<div class="item"><div class="txt"><div class="row">${name}${pr}</div>${sub}</div></div>`;
+        if (i.feature) return `<div class="item feature">${pic}<div class="txt">${tag}${head}${sub}${tail}</div></div>`;
+        return `<div class="item">${pic}<div class="txt">${head}${sub}${tail}</div></div>`;
+      }).join("")}</div>
+    </section>`).join("");
+  spy();
+}
+
+const dlg = document.getElementById("photo");
+document.getElementById("menu").addEventListener("click", e => {
+  const b = e.target.closest("button.pic"); if (!b) return;
+  const { i, s } = flat[+b.dataset.k];
+  const img = document.getElementById("ph-img");
+  img.src = "../img/" + i.img; img.alt = i.name[lang];
+  document.getElementById("ph-name").textContent = i.name[lang];
+  document.getElementById("ph-sub").textContent = i.line ? i.line[lang] : "";
+  document.getElementById("ph-price").innerHTML = priceHtml(i, s).replace(/^<span class="price">|<\/span>$/g, "");
+  dlg.showModal();
+});
+dlg.querySelector(".close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.l; render();
+  try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (e) {}
+}));
+
+let io;
+function spy(){
+  if (io) io.disconnect();
+  const chips = [...document.querySelectorAll("#chips a")];
+  const row = document.getElementById("chips");
+  io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    chips.forEach(c => {
+      const on = c.getAttribute("href") === "#" + e.target.id;
+      if (on === c.classList.contains("on")) return;
+      c.classList.toggle("on", on);
+      // slide only the chip row sideways; scrollIntoView here also moved the page and fought the visitor's scrolling
+      if (on) row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: "smooth" });
+    });
+  }), { rootMargin: "-70px 0px -60% 0px" });
+  document.querySelectorAll("main section").forEach(s => io.observe(s));
+}
+render();
+</script>
+</body>
+</html>
