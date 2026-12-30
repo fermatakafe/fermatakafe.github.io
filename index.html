@@ -86,55 +86,86 @@
   .sheet{padding:10px 26px 28px;text-align:center;display:flex;flex-direction:column;gap:5px}
   .sheet .name{font-size:30px}
   .close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:var(--card);color:var(--graphite);font:400 26px var(--sans);cursor:pointer}
-  /* the sections sit in a side column that stays in view: slim on phones, wider on tablets and desktop */
-  html{scroll-padding-top:0}
-  .page{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:12px;max-width:560px;margin:0 auto;padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
-  nav{align-self:start;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:24px 0 24px 5px;margin-left:-5px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
-  nav::-webkit-scrollbar{display:none}
-  main.wrap{width:100%;max-width:none;padding-inline:0}
-  .chips{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;padding:0;overflow:visible;border-left:1px solid var(--rule)}
-  .chips a,.chips a.on{position:relative;min-height:40px;padding:4px 0 4px 11px;border:0;border-radius:0;background:none;color:var(--ink2);font-size:11.5px;line-height:1.25;letter-spacing:.04em;white-space:normal;transition:color .2s}
-  .chips a::before{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .25s}
-  .chips a:hover,.chips a.on{color:var(--graphite)}
-  .chips a.on{font-weight:600}
-  .chips a.on::before{transform:scale(1)}
-  @media (max-width:519px){
-    section{padding-top:28px}
-    .cat{font-size:29px;gap:10px}
-    .item{gap:11px;padding:9px}
-    .item.feature{padding:10px}
-    .item:has(.sub){align-items:flex-start}
-    .item.feature:has(.sub){align-items:stretch}
-    .sub{font-size:14px}
-    .pic{width:84px;height:84px}
-    .name{font-size:21px}
-    .feature .name{font-size:25px}
-    .item:not(.feature) .row{flex-direction:column;gap:4px}
-    .price.multi{white-space:normal}
-    .multi .gap{display:block;width:0;height:3px}
-    .compact .item .row{flex-direction:row;gap:10px}
-    .compact .item{padding:11px 13px}
-    .compact .name{font-size:15.5px}
-  }
-  @media (max-width:380px){
-    .page{grid-template-columns:78px minmax(0,1fr);column-gap:8px}
-    .chips a,.chips a.on{padding-left:9px;font-size:10.5px;letter-spacing:.02em}
-    .cat{font-size:26px}
-    .item{gap:9px}
-    .pic{width:66px;height:66px}
-    .name{font-size:19px}
-    .feature .name{font-size:22px}
-  }
+  /* tablets and desktop: the sections sit in a side column that stays in view. Phones: full width dishes, a small glass button at the left edge names the open section and opens the list */
+  .here,.shade{display:none}
+  .more{display:none}
   @media (min-width:760px){
-    .page{grid-template-columns:150px minmax(0,1fr);column-gap:32px;max-width:880px;padding-inline:24px}
-    nav{padding-top:44px}
-    .chips a,.chips a.on{padding-left:18px;font-size:12.5px;letter-spacing:.1em}
+    html{scroll-padding-top:0}
+    .page{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:32px;max-width:880px;margin:0 auto;padding-inline:24px}
+    nav{align-self:start;max-height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:44px 0 24px 5px;margin-left:-5px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+    nav::-webkit-scrollbar{display:none}
+    main.wrap{width:100%;max-width:none;padding-inline:0}
+    .chips{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;padding:0;overflow:visible;border-left:1px solid var(--rule)}
+    .chips a,.chips a.on{position:relative;min-height:40px;padding:4px 0 4px 18px;border:0;border-radius:0;background:none;color:var(--ink2);font-size:12.5px;line-height:1.25;letter-spacing:.1em;white-space:normal;transition:color .2s}
+    .chips a::before{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .25s}
+    .chips a:hover,.chips a.on{color:var(--graphite)}
+    .chips a.on{font-weight:600}
+    .chips a.on::before{transform:scale(1)}
   }
   @media (min-width:1120px){
     .page{grid-template-columns:214px 720px;column-gap:56px;max-width:none;padding-inline:0;justify-content:center}
     .chips a,.chips a.on{min-height:36px;padding:0 0 0 22px;font-size:13.5px;letter-spacing:.12em;white-space:nowrap}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (max-width:759px){
+    html{scroll-padding-top:0}
+    header{padding:58px 14px 14px}
+    .logo{width:176px}
+    .tag{margin-top:6px;font-size:21px}
+    .meta{gap:7px;margin-top:16px}
+    .hours,.tel,.wa,.pay{min-height:38px;padding:0 12px;gap:6px;font-size:11px;letter-spacing:.05em}
+    .pay img{width:52px;height:15px}
+    .wa svg{width:14px;height:14px}
+    section{padding-top:26px}
+    .cat{font-size:29px}
+    .items{gap:8px;padding-top:12px}
+    .item{position:relative;gap:12px;padding:8px 14px 8px 8px;border-radius:14px}
+    .pic{width:66px;height:66px;border-radius:10px}
+    .txt{gap:0}
+    .name{font-size:21px}
+    .price{font-size:17px}
+    .multi{margin-top:3px;font-size:15.5px}
+    .multi .pl{font-size:10.5px;letter-spacing:.08em}
+    .item.feature{gap:8px;padding:8px}
+    .feature .pic{aspect-ratio:2/1}
+    .feature .txt{padding:0 6px 4px}
+    .feature .name{font-size:24px}
+    .feature .price{font-size:19px}
+    .dish-tag{margin-bottom:5px;font-size:10.5px}
+    .compact .item{padding:9px 14px}
+    .compact .name{font-size:15.5px}
+    /* the description opens on a tap */
+    .has{cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .has .more{display:inline-block;width:8px;height:8px;margin:0 3px 3px 9px;padding:0;border:0;border-right:1.5px solid var(--bronze);border-bottom:1.5px solid var(--bronze);background:none;transform:rotate(45deg);transition:transform .3s;vertical-align:middle}
+    .has.open .more{transform:translateY(3px) rotate(225deg)}
+    .has .fold{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .32s ease,opacity .25s,visibility 0s .32s}
+    .has .fold .sub{min-height:0;overflow:hidden;font-size:14.5px}
+    .has.open .fold{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .32s ease,opacity .3s .05s}
+    .has.open .fold .sub{padding-top:5px}
+    .has.open:not(.feature){align-items:flex-start}
+    .more:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
+    /* glass */
+    nav{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+    .here,.chips{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(251,248,241,.54) 45%,rgba(255,255,255,.64));-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(59,58,54,.2),0 1px 3px rgba(59,58,54,.12),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(199,162,103,.25)}
+    .here{position:fixed;z-index:6;left:10px;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;height:46px;padding:0 17px;border-radius:23px;color:var(--graphite);font:600 12.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateX(-120%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.25,1.1),opacity .3s,visibility 0s .45s}
+    .here.in{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.25,1.1),opacity .3s}
+    .here i{flex:none;width:12px;height:10px;border-top:1.5px solid;border-bottom:1.5px solid;position:relative}
+    .here i::after{content:"";position:absolute;left:0;right:4px;top:3px;height:1.5px;background:var(--bronze)}
+    .here span{display:block;max-width:220px;margin-left:10px;overflow:hidden;transition:max-width .4s ease,margin .4s ease,opacity .25s}
+    .here.rest span{max-width:0;margin-left:0;opacity:0}
+    .here:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    .shade{display:block;position:fixed;inset:0;z-index:7;background:rgba(59,58,54,.12);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+    .chips{position:fixed;z-index:8;left:10px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:max-content;max-width:74vw;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);margin:0;padding:8px;flex-direction:column;flex-wrap:nowrap;gap:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border-radius:24px;transform-origin:0 100%;transform:translateX(-16px) scale(.86);opacity:0;visibility:hidden;transition:transform .34s cubic-bezier(.2,.9,.25,1.08),opacity .22s,visibility 0s .34s}
+    .chips a,.chips a.on{min-height:38px;padding:0 20px 0 28px;border:0;border-radius:17px;background:none;position:relative;color:var(--graphite);font-size:13px;letter-spacing:.07em}
+    .chips a.on{font-weight:600;background:rgba(255,255,255,.55)}
+    .chips a.on::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold)}
+    nav.open .chips{transform:none;opacity:1;visibility:visible;transition:transform .34s cubic-bezier(.2,.9,.25,1.08),opacity .22s}
+    nav.open .shade{opacity:1;visibility:visible;transition:opacity .25s}
+    nav.open .here{opacity:0;visibility:hidden}
+    footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (max-width:359px){.hours,.tel,.wa,.pay{font-size:10.5px;padding:0 10px}.name{font-size:19px}.chips a,.chips a.on{min-height:34px}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.here,.chips{background-color:rgba(251,248,241,.96)}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav *,.fold,.more{transition:none!important}}
 </style>
 </head>
 <body>
@@ -153,7 +184,7 @@
   </div>
 </header>
 <div class="page">
-<nav aria-label="Menü"><div class="chips" id="chips"></div></nav>
+<nav aria-label="Menü"><button class="here" type="button" aria-expanded="false" aria-controls="chips"><i></i><span></span></button><div class="shade"></div><div class="chips" id="chips"></div></nav>
 <main class="wrap" id="menu"></main>
 </div>
 <footer>
@@ -316,7 +347,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt
 const num = n => n ? Number(n).toLocaleString("tr-TR") : "—";
 const q = new URLSearchParams(location.search);
 let lang = (q.get("lang") || navigator.language || "tr").slice(0, 2) === "en" ? "en" : "tr";
-const T = { title: { tr: "Fermata — Menü", en: "Fermata — Menu" }, nav: { tr: "Menü bölümleri", en: "Menu sections" }, close: { tr: "Kapat", en: "Close" } };
+const T = { title: { tr: "Fermata — Menü", en: "Fermata — Menu" }, nav: { tr: "Menü bölümleri", en: "Menu sections" }, more: { tr: "İçindekiler", en: "Description" }, close: { tr: "Kapat", en: "Close" } };
 const flat = [];
 
 function priceHtml(i, sec){
@@ -344,8 +375,9 @@ function render(){
       <div class="items${s.compact ? " compact" : ""}">${s.items.map(i => {
         const k = flat.push({ i, s }) - 1;
         const line = i.note || (i.line ? i.line[lang] : "");
-        const sub = line ? `<span class="sub">${esc(line)}</span>` : "";
-        const name = `<span class="name">${esc(i.name[lang])}</span>`;
+        const sub = line ? (s.compact ? `<span class="sub">${esc(line)}</span>` : `<div class="fold"><span class="sub">${esc(line)}</span></div>`) : "";
+        const more = line && !s.compact ? `<button class="more" type="button" aria-expanded="false" aria-label="${T.more[lang]}: ${esc(i.name[lang])}"></button>` : "", has = more ? " has" : "";
+        const name = `<span class="name">${esc(i.name[lang])}${more}</span>`;
         const tag = i.tag ? `<span class="dish-tag">${esc(i.tag[lang])}</span>` : "";
         const src = i.feature ? `img/${esc(i.img)}` : `img/thumb/${esc(i.img)}`;
         const pic = i.img ? `<button class="pic" type="button" data-k="${k}" aria-label="${esc(i.name[lang])}"><img src="${src}" alt="" loading="lazy" width="148" height="148" onerror="this.parentNode.remove()"></button>` : "";
@@ -353,8 +385,8 @@ function render(){
         const head = multi ? `${name}` : `<div class="row">${name}${pr}</div>`;
         const tail = multi ? pr.replace('class="price"', 'class="price multi"') : "";
         if (s.compact) return `<div class="item"><div class="txt"><div class="row">${name}${pr}</div>${sub}</div></div>`;
-        if (i.feature) return `<div class="item feature">${pic}<div class="txt">${tag}${head}${sub}${tail}</div></div>`;
-        return `<div class="item">${pic}<div class="txt">${head}${sub}${tail}</div></div>`;
+        if (i.feature) return `<div class="item feature${has}">${pic}<div class="txt">${tag}${head}${sub}${tail}</div></div>`;
+        return `<div class="item${has}">${pic}<div class="txt">${head}${sub}${tail}</div></div>`;
       }).join("")}</div>
     </section>`).join("");
   spy();
@@ -362,7 +394,12 @@ function render(){
 
 const dlg = document.getElementById("photo");
 document.getElementById("menu").addEventListener("click", e => {
-  const b = e.target.closest("button.pic"); if (!b) return;
+  const b = e.target.closest("button.pic");
+  if (!b) {
+    const it = e.target.closest(".has");
+    if (it) it.querySelector(".more").setAttribute("aria-expanded", it.classList.toggle("open"));
+    return;
+  }
   const { i, s } = flat[+b.dataset.k];
   const img = document.getElementById("ph-img");
   img.src = "img/" + i.img; img.alt = i.name[lang];
@@ -378,7 +415,8 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
   try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (e) {}
 }));
 
-let tick = 0, tapped = "", tappedAt = 0;
+let tick = 0, tapped = "", tappedAt = 0, rest = 0;
+const nav = document.querySelector("nav"), here = nav.querySelector(".here");
 function spy(){
   tick = 0;
   // the open section is the last one whose top has passed the upper part of the screen
@@ -386,18 +424,27 @@ function spy(){
   const seen = secs.filter(s => s.getBoundingClientRect().top <= 90).pop() || secs[0];
   // a short last section cannot reach the top of a tall window: a tap on its name still marks it
   const cur = tapped && Date.now() - tappedAt < 1500 ? document.querySelector(tapped) || seen : seen;
-  const nav = document.querySelector("nav");
   document.querySelectorAll("#chips a").forEach(c => {
     const on = c.getAttribute("href") === "#" + cur.id;
+    if (on) here.lastChild.textContent = c.textContent;
     if (on === c.classList.contains("on")) return;
     c.classList.toggle("on", on);
     // keep the open section in view inside the side column, without moving the page
     if (on && nav.scrollHeight > nav.clientHeight) nav.scrollTo({ top: c.offsetTop - nav.clientHeight / 2, behavior: "smooth" });
   });
+  // phones: the glass button comes in with the first section, says its name while you scroll, then rests as a small button
+  here.classList.toggle("in", secs[0].getBoundingClientRect().top < innerHeight * .75);
 }
+function list(open){ nav.classList.toggle("open", open); here.setAttribute("aria-expanded", open); }
+here.addEventListener("click", () => list(true));
+nav.querySelector(".shade").addEventListener("click", () => list(false));
+addEventListener("keydown", e => { if (e.key === "Escape") list(false); });
+document.getElementById("chips").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { tapped = a.getAttribute("href"); tappedAt = Date.now(); list(false); spy(); } });
 for (const w of ["wheel", "touchmove"]) addEventListener(w, () => { tapped = ""; }, { passive: true });
-addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true });
-document.getElementById("chips").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { tapped = a.getAttribute("href"); tappedAt = Date.now(); spy(); } });
+addEventListener("scroll", () => {
+  if (!tick) tick = requestAnimationFrame(spy);
+  here.classList.remove("rest"); clearTimeout(rest); rest = setTimeout(() => here.classList.add("rest"), 1800);
+}, { passive: true });
 render();
 </script>
 </body>
