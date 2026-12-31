@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fermata — Menü</title>
-<meta name="description" content="Fermata menüsü. Nurol Life, Sarıyer, İstanbul. Her gün 08.00 — 00.00. Tel: +90 540 170 46 46">
+<title>Fermata · Menü</title>
+<meta name="description" content="Fermata menüsü. Nurol Life, Sarıyer, İstanbul. Her gün 08.00–00.00. Tel: +90 540 170 46 46">
 <meta name="theme-color" content="#F5F0E6">
-<meta property="og:title" content="Fermata — Menü">
-<meta property="og:description" content="Nurol Life, Sarıyer · 08.00 — 00.00">
+<meta property="og:title" content="Fermata · Menü">
+<meta property="og:description" content="Nurol Life, Sarıyer · 08.00–00.00">
 <link rel="icon" href="assets/fermata-icon-graphite.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,7 +177,7 @@
   <img class="logo" src="assets/fermata-logo-graphite.svg" alt="Fermata" width="232" height="68">
   <p class="tag" lang="en">Hold the note</p>
   <div class="meta">
-    <span class="hours" lang="en">Nurol Life · 08.00 — 00.00</span>
+    <span class="hours" lang="en">Nurol Life · 08.00–00.00</span>
     <a class="tel" href="tel:+905401704646"><span>+90 540 170 46 46</span></a>
     <a class="wa" href="https://whatsapp.com/channel/0029Vb9LJdaJP215tXv7B53G" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z" fill="none" stroke="#C7A267" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="wa"></span></a>
     <span class="pay"><img src="assets/pluxee-logo.svg" alt="" width="70" height="20"><span data-t="pluxee"></span></span>
@@ -207,7 +207,7 @@
    Edit only this block when items, prices or photos change.
    The TR/EN switch shows the whole menu in one language: each dish has name.tr / name.en and line.tr / line.en
    (the small line under the name; leave "" for none).
-   price: number in TL, e.g. 320. Leave 0 and the menu shows "—".
+   price: number in TL, e.g. 320. Leave 0 and the menu shows "-".
    Pizza: price is [normal, large], e.g. [380, 520]. Another two-price dish carries its own sizes (see Pişi).
    note: a short line under a drink's name (its size), the same in both languages.
    feature: true shows the dish full width with a large photo (the breakfast plate, Pizza Irani).
@@ -344,10 +344,10 @@ const MENU = {
 /* ───── END MENU DATA ───── */
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
-const num = n => n ? Number(n).toLocaleString("tr-TR") : "—";
+const num = n => n ? Number(n).toLocaleString("tr-TR") : "-";
 const q = new URLSearchParams(location.search);
 let lang = (q.get("lang") || navigator.language || "tr").slice(0, 2) === "en" ? "en" : "tr";
-const T = { title: { tr: "Fermata — Menü", en: "Fermata — Menu" }, nav: { tr: "Menü bölümleri", en: "Menu sections" }, more: { tr: "İçindekiler", en: "Description" }, close: { tr: "Kapat", en: "Close" } };
+const T = { title: { tr: "Fermata · Menü", en: "Fermata · Menu" }, nav: { tr: "Menü bölümleri", en: "Menu sections" }, more: { tr: "İçindekiler", en: "Description" }, close: { tr: "Kapat", en: "Close" } };
 const flat = [];
 
 function priceHtml(i, sec){
